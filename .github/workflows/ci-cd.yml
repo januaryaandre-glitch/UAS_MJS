@@ -1,14 +1,3 @@
-
-name: CI/CD Praktikum
-
-on:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
-
-jobs:
-
 name: CI/CD Praktikum
 
 on:
@@ -70,29 +59,3 @@ jobs:
 
       - name: Deployment Complete
         run: echo "Packaging dan upload artifact selesai!"
-  build-and-test:
-    name: Build and Test
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v4
-
-      - name: Setup Environment
-        run: |
-          echo "Memulai CI/CD Praktikum"
-          bash --version
-          git --version
-
-      - name: Run Bash Test
-        run: |
-          chmod +x scripts/test.sh
-          ./scripts/test.sh
-
-      - name: Check Shell Script
-        run: |
-          bash -n scripts/test.sh
-          echo "Shell script valid"
-
-      - name: Build Complete
-        run: echo "Build dan testing selesai!"
