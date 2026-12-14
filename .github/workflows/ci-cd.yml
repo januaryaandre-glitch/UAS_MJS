@@ -8,6 +8,68 @@ on:
     branches: [main]
 
 jobs:
+
+name: CI/CD Praktikum
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-test:
+    name: Build and Test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Environment
+        run: |
+          echo "Memulai CI/CD Praktikum"
+          bash --version
+          git --version
+
+      - name: Run Bash Test
+        run: |
+          chmod +x scripts/test.sh
+          ./scripts/test.sh
+
+      - name: Check Shell Script
+        run: |
+          bash -n scripts/test.sh
+          echo "Shell script valid"
+
+      - name: Build Complete
+        run: echo "Build dan testing selesai!"
+
+  package-and-deploy:
+    name: Package and Deploy
+    runs-on: ubuntu-latest
+    needs: build-and-test
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Create Package
+        run: |
+          mkdir -p dist
+          cp scripts/test.sh dist/
+          cp .github/workflows/ci-cd.yml dist/
+          tar -czf praktikum-package.tar.gz -C dist .
+          echo "Package berhasil dibuat!"
+
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: praktikum-artifact
+          path: praktikum-package.tar.gz
+
+      - name: Deployment Complete
+        run: echo "Packaging dan upload artifact selesai!"
   build-and-test:
     name: Build and Test
     runs-on: ubuntu-latest
